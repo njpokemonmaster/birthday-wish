@@ -105,7 +105,8 @@ button{
     padding:8px 12px;
     border-radius:12px;
     transition:all 0.2s ease;
-    touch-action: manipulation;
+   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .progress{
@@ -678,11 +679,10 @@ Made with ♡ for Ruchika
     <p id="artist">For Ruchika</p>
 
     <div class="controls">
-        <button onclick="prevSong()">⏮</button>
-        <button onclick="playPause()" id="playBtn">▶</button>
-        <button onclick="nextSong()">⏭</button>
-        
-    </div>
+  <button id="prevBtn">⏮</button>
+  <button id="playBtn">▶</button>
+  <button id="nextBtn">⏭</button>
+</div>
   <!-- 💌 Letter Intro -->
 <div class="letter-intro" id="letterIntro">
   <div class="envelope">
@@ -733,6 +733,13 @@ const progressThumb = document.getElementById("progressThumb");
 const player = document.querySelector(".player");
 let songIndex = 0;
 let safeDuration = 0;
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const playButton = document.getElementById("playBtn");
+
+prevBtn.addEventListener("click", prevSong);
+nextBtn.addEventListener("click", nextSong);
+playButton.addEventListener("click", playPause);
 // 🎧 audio fade settings
 let fadeInterval = null;
 const FADE_SPEED = 0.05;   // smaller = smoother
@@ -1208,5 +1215,6 @@ for(let i = 0; i < 6; i++){
 }
 </script>
 </body>
+
 
 </html>
