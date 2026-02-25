@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ruchika 🎧</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:#2F2F2F;
+    overflow:hidden;
+    position:relative;
+    padding:20px;
+}
+
+
+.player{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+
+    width:320px;
+    padding:30px 25px;
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.65);
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    opacity:0;
+    transform:translateY(40px) scale(0.96);
+    animation:playerReveal 1s ease forwards;
+    animation-delay:2.9s;
+    
+
+    /* ⭐ ADD THESE ONLY HERE */
+    position: relative;
+    z-index: 10;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+@keyframes playerReveal{
+    0%{
+        opacity:0;
+        transform:translateY(40px) scale(0.96);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.cover{
+    width:200px;
+    height:200px;
+    margin:auto;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    border:6px solid rgb(23, 23, 23);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+h2{
+    margin-top:20px;
+    font-size:18px;
+}
+
+p{
+    font-size:14px;
+    opacity:0.6;
+}
+
+.controls{
+    margin-top:20px;
+    display:flex;              /* ⭐ ADD */
+    justify-content:center;    /* ⭐ ADD */
+    align-items:center;        /* ⭐ ADD */
+    gap:12px;                  /* ⭐ ADD */
+    flex-wrap:nowrap;          /* ⭐ ADD — prevents wrapping */
+}
+button{
+    background:rgba(255,255,255,0.6);
+    border:none;
+    font-size:18px;
+    margin:0;                  /* ⭐ CHANGE */
+    cursor:pointer;
+    padding:8px 12px;
+    border-radius:12px;
+    transition:all 0.2s ease;
+    touch-action: manipulation;
+}
+
+.progress{
+    width:90%;
+    height:8px;
+    border-radius:999px;
+    background:
+      linear-gradient(90deg,#893E84 0%, #C084C4 0%, #9f5aa3 0%);
+    margin-top:20px;
+    cursor:pointer;
+}
+
+/* ===== Premium Progress Bar ===== */
+
+.progress{
+    width:90%;
+    height:8px;
+    border-radius:999px;
+    background:#ddd;
+    margin-top:20px;
+    cursor:pointer;
+    position:relative;
+}
+
+/* fill */
+.progress-fill{
+    position:absolute;
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#893E84,#C084C4);
+}
+
+/* draggable thumb */
+.progress-thumb{
+    position:absolute;
+    top:50%;
+    left:0%;
+    transform:translate(-50%,-50%);
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#000000;
+    box-shadow:
+        0 0 0 3px rgba(192,132,196,0.35),
+        0 4px 10px rgba(0,0,0,0.25);
+    pointer-events:none; /* important */
+}
+
+.time{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    margin-top:10px;
+    opacity:0.6;
+}
+
+
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:rgba(137,62,132,0.2);
+}
+
+
+
+.bg{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    filter:blur(40px) brightness(0.6);
+    background-size:cover;
+    background-position:center;
+    transform:scale(1.2);
+    z-index:-1;
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* ===== Premium Volume Slider ===== */
+
+.volume{
+    width:90%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:12px;
+}
+
+#volumeSlider{
+    flex:1;
+    appearance:none;
+    height:6px;
+    border-radius:999px;
+    background:
+      linear-gradient(90deg,#893E84 0%, #C084C4 0%, #ddd 0%);
+    outline:none;
+    cursor:pointer;
+}
+
+/* 🔥 WebKit thumb (Chrome, Redmi, etc.) */
+#volumeSlider::-webkit-slider-thumb{
+    appearance:none;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#ffffff;
+    box-shadow:
+        0 0 0 3px rgba(192,132,196,0.35),
+        0 4px 10px rgba(0,0,0,0.25);
+    cursor:pointer;
+    transition:0.2s ease;
+}
+
+#volumeSlider::-webkit-slider-thumb:active{
+    transform:scale(1.15);
+}
+
+/* 🔥 Firefox support */
+#volumeSlider::-moz-range-thumb{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#ffffff;
+    border:none;
+    box-shadow:
+        0 0 0 3px rgba(192,132,196,0.35),
+        0 4px 10px rgba(0,0,0,0.25);
+}
+
+
+.cover.playing{
+    animation: spin 6s linear infinite;
+    box-shadow: 0 0 25px rgba(14, 14, 14, 0.6);
+}
+
+.cover{
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.lyrics-modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.3s ease;
+}
+
+.lyrics-modal.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.lyrics-box{
+    width:350px;
+    max-height:500px;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:25px;
+    overflow-y:auto;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.lyrics-content{
+    margin-top:15px;
+    white-space:pre-line;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.container{
+    display:flex;
+    gap:40px;
+    align-items:center;
+}
+
+.lyrics-side{
+    width:100%;
+    max-width:340px;
+    height: 240px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.65);
+    backdrop-filter:blur(15px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    overflow-y:auto;
+}
+
+.lyrics-side h3{
+    margin-bottom:15px;
+}
+
+.lyrics-line{
+    padding:4px 0;
+    transition:0.3s ease;
+    opacity:0.5;
+}
+
+.lyrics-line.active{
+    color:#893E84;
+    font-weight:600;
+    opacity:1;
+    transform:scale(1.05);
+}
+.wish-btn{
+    margin-top:15px;
+    padding:10px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+    background:linear-gradient(90deg,#893E84,#C084C4);
+    color:white;
+    display:inline-block;
+    transition:0.25s ease;
+}
+
+.wish-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(137,62,132,0.35);
+}
+/* ===== Wishes Overlay ===== */
+
+.wishes-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(20px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.6s ease;
+    z-index:999;
+}
+
+.wishes-overlay.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.wishes-card{
+    width:420px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    color:white;
+    line-height:1.8;
+   transform:translateY(40px) scale(0.96);
+   opacity:0;
+   transition:0.6s cubic-bezier(.22,.61,.36,1);
+}
+
+.wishes-overlay.active .wishes-card{
+    transform:translateY(0) scale(1);
+    opacity:1;
+}
+
+.back-btn{
+    position:absolute;
+    margin-top:-25px;
+    margin-left:-10px;
+    background:transparent;
+    border:none;
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+    opacity:0.7;
+}
+
+.back-btn:hover{
+    opacity:1;
+}
+/* ===== Floating Flowers ===== */
+
+.flowers{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.flower{
+    position:absolute;
+    bottom:-40px;
+    font-size:18px;
+    opacity:0;
+    animation:flowerGrow linear forwards;
+    filter:blur(0.2px);
+}
+
+@keyframes flowerGrow{
+    0%{
+        transform:translateY(0) scale(0.3);
+        opacity:0;
+    }
+    15%{
+        opacity:1;
+        transform:translateY(-20px) scale(1);
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.4);
+        opacity:0;
+    }
+}
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px){
+
+    .container{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .player{
+        width:100%;
+        max-width:340px;
+        padding:25px 20px;
+    }
+
+    .lyrics-side{
+        width:100%;
+        max-width:340px;
+        height:300px;
+    }
+
+    .cover{
+        width:170px;
+        height:170px;
+    }
+
+    .controls button{
+        font-size:20px;
+        padding:10px 14px;
+        min-width:48px;
+        min-height:48px;
+    }
+
+    .wish-btn{
+        width:100%;
+        text-align:center;
+    }
+
+    .wishes-card{
+        width:90%;
+        max-width:360px;
+        padding:28px 22px;
+    }
+}
+@media (max-width:768px){
+
+    .controls{
+        gap:10px;
+    }
+
+    .controls button{
+        min-width:48px;
+        min-height:48px;
+        font-size:18px;
+    }
+}
+@media (max-width:768px){
+
+    #volumeSlider{
+        height:8px;   /* easier finger control */
+    }
+
+    #volumeSlider::-webkit-slider-thumb{
+        width:20px;
+        height:20px;
+    }
+
+}
+/* ===== Intro Screen ===== */
+
+.intro{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:radial-gradient(circle at center, #1a1a1a, #000);
+    z-index:2000;
+    transition: opacity 0.6s ease;
+
+    /* smooth fade */
+    animation:introFadeOut 1s ease forwards;
+    animation-delay:2.8s;
+
+    /* ⭐ mobile centering fix */
+    padding:20px;
+}
+
+.intro-text{
+    color:white;
+    opacity:0;
+    transform:translateY(20px) scale(0.95);
+    animation:introTextIn 1.2s ease forwards;
+
+    /* ⭐ center control */
+    max-width:90vw;
+}
+
+.intro-text h1{
+    font-weight:600;
+    letter-spacing:1px;
+    margin-bottom:10px;
+    font-size:clamp(28px, 6vw, 42px);
+    
+    /* ✨ soft romantic glow */
+    text-shadow:
+        0 0 6px rgba(255, 170, 220, 0.35),
+        0 0 18px rgba(192, 132, 196, 0.25);
+
+        animation: textGlowBreath 3s ease-in-out infinite;
+}
+
+.intro-text p{
+    opacity:0.75;
+    font-size:clamp(14px, 3.5vw, 16px);
+}
+
+/* ✨ text entrance */
+@keyframes introTextIn{
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* 🌙 whole screen fade */
+@keyframes introFadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+    }
+}
+@keyframes textGlowBreath{
+    0%,100%{
+        text-shadow:
+            0 0 6px rgba(255, 170, 220, 0.35),
+            0 0 18px rgba(192, 132, 196, 0.25);
+    }
+    50%{
+        text-shadow:
+            0 0 10px rgba(255, 170, 220, 0.55),
+            0 0 28px rgba(192, 132, 196, 0.45);
+    }
+}
+/* 🌸 Intro subtle petals */
+
+.intro-petals{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.intro-petal{
+    position:absolute;
+    bottom:-30px;
+    font-size:20px;          /* ⭐ bigger */
+    opacity:0.55;            /* ⭐ more visible */
+    animation:introPetalFloat linear forwards;
+    filter:blur(0.3px);      /* ⭐ soft depth */
+}
+
+@keyframes introPetalFloat{
+    0%{
+        transform:translateY(0) translateX(0) scale(0.8) rotate(0deg);
+        opacity:0;
+    }
+    15%{
+        opacity:0.55;
+    }
+    100%{
+        transform:
+            translateY(-110vh)
+            translateX(40px)   /* ⭐ slight drift */
+            scale(1.1)
+            rotate(120deg);    /* ⭐ natural float */
+        opacity:0;
+    }
+}
+/* 🌙 Safe breathing shadow */
+/* 🌙 ultra safe breathing glow */
+
+.player{
+    transition: box-shadow 0.6s ease;
+}
+
+.player.breathing{
+    box-shadow:
+        0 24px 48px rgba(0,0,0,0.20),
+        0 0 32px rgba(192,132,196,0.28);
+}
+.typing-cursor{
+    display:inline-block;
+    margin-left:4px;
+    animation:cursorBlink 1s infinite;
+}
+
+@keyframes cursorBlink{
+    0%,50%,100%{ opacity:1; }
+    25%,75%{ opacity:0; }
+}
+</style>
+</head>
+<!-- 💌 Wishes Overlay -->
+<div class="wishes-overlay" id="wishesOverlay">
+  <div class="flowers" id="flowers"></div>
+  <div class="wishes-card">
+    <button class="back-btn" onclick="closeWishes()">← Back</button>
+
+    <h2>💌 For Ruchika</h2>
+    <p id="wishText"></p>
+  </div>
+</div>
+<body>
+
+    <!-- 🌙 Intro Screen -->
+<div class="intro" id="intro">
+
+  <!-- 🌸 FULL SCREEN PETALS (MOVE HERE) -->
+  <div class="intro-petals" id="introPetals"></div>
+
+  <div class="intro-text">
+    <h1>Ruchika 💖</h1>
+    <p>something I made just for you…</p>
+  </div>
+
+</div>
+
+<div class="bg" id="bg"></div>
+
+<div class="player">
+    <p style="margin-top:20px; font-size:13px; opacity:0.5;">
+Made with ♡ for Ruchika 
+</p>
+   <img src="" class="cover" id="cover">
+<a class="wish-btn" onclick="openWishes()">💌 Open Wishes</a>
+    <h2 id="title">Song 1</h2>
+    <p id="artist">For Ruchika</p>
+
+    <div class="controls">
+        <button onclick="prevSong()">⏮</button>
+        <button onclick="playPause()" id="playBtn">▶</button>
+        <button onclick="nextSong()">⏭</button>
+        
+    </div>
+  <!-- 💌 Letter Intro -->
+<div class="letter-intro" id="letterIntro">
+  <div class="envelope">
+    
+    <div class="flap"></div>
+    
+    <div class="letter-body">
+      <div class="seal">💖</div>
+    </div>
+
+  </div>
+</div>  
+<div class="volume">
+    🔊
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+</div>
+
+
+   <div class="progress" id="progress" onclick="seek(event)">
+  <div class="progress-fill" id="progressFill"></div>
+  <div class="progress-thumb" id="progressThumb"></div>
+</div>
+   
+</div>
+
+
+
+<audio id="audio"></audio>
+
+
+
+    <div class="lyrics-side" id="lyricsSide">
+        <h3 id="lyricsTitleSide"></h3>
+        <div class="lyrics-content" id="lyricsContentSide"></div>
+    </div>
+
+
+<script>
+const volumeSlider = document.getElementById("volumeSlider");
+const bg = document.getElementById("bg");
+const cover = document.getElementById("cover");
+const audio = document.getElementById("audio");
+const title = document.getElementById("title");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const progressFill = document.getElementById("progressFill");
+const progressThumb = document.getElementById("progressThumb");
+const player = document.querySelector(".player");
+let songIndex = 0;
+let safeDuration = 0;
+// 🎧 audio fade settings
+let fadeInterval = null;
+const FADE_SPEED = 0.05;   // smaller = smoother
+const FADE_DELAY = 40;     // ms between steps
+const songs = [
+    {
+    title: "Gigi-Perez-Sailor-Song",
+    file: "Gigi-Perez-Sailor Song (Official Music Video).mp3",
+    cover: "Sailor-Song.jpg",
+    lyrics: `I saw her in the rightest way
+Looking like Anne Hathaway
+Laughing while she hit her pen
+And coughed, and coughed
+And then, she came up to my knees
+Begging, "Baby, would you please?
+Do the things you said you'd do to me, to me?"
+Oh, won't you kiss me on the mouth and love me like a sailor?
+And when you get a taste, can you tell me what's my flavor?
+I don't believe in God, but I believe that you're my savior
+My mom says that she's worried, but I'm covered in His favor
+And when we're getting dirty, I forget all that is wrong
+I sleep so I can see you 'cause I hate to wait so long
+I sleep so I can see you and I hate to wait so long
+She took my fingers to her mouth
+The kind of thing that makes you proud
+That nothing else had ever
+Worked out, worked out
+And maybe I tried other things
+But nothing can capture the sting
+Of the venom she's gonna spit out right now
+Oh, won't you kiss me on the mouth and love me like a sailor?
+When you get a taste, can you tell me what's my flavor?
+I don't believe in God, but I believe that you're my savior
+I know that you've been worried, but you're dripping in my favor
+And when we're getting dirty, I forget all that is wrong
+I sleep so I can see you 'cause I hate to wait so long
+I sleep so that I can see you and I hate to wait so long
+And we can run away to the walls inside your house
+I can be the cat, baby, you can be the mouse
+And we can laugh off things that we know nothing about
+We can go forever until you wanna sit it out`
+},
+    {
+    title: "505",
+    file: "505.mp3",
+    cover: "505.jpg",
+    lyrics: `I'm going back to 505
+If it's a seven hour flight or a forty-five minute drive
+In my imagination, you're waitin' lyin' on your side
+With your hands between your thighs
+Stop and wait a sec
+When you look at me like that, my darlin', what did you expect?
+I'd probably still adore you with your hands around my neck
+Or I did last time I checked
+Not shy of a spark
+The knife twists at the thought that I should fall short of the mark
+Frightened by the bite, though it's no harsher than the bark
+The middle of adventure, such a perfect place to start
+I'm going back to 505
+If it's a seven hour flight or a forty-five minute drive
+In my imagination, you're waitin' lyin' on your side
+With your hands between your thighs and a smile`
+},
+    {
+    title: "The Blonde",
+    file: "The-Blonde.mp3",
+    cover: "theblonde.jpg",
+    lyrics: `Who's gonna pay attention
+To the redheads of the world
+Who's gonna call them up at night
+When they're naked and alone
+And who's gonna kiss the brown haired girls
+Who's gonna wipe away their tears
+And what about the black haired girls
+Who's gonna whisper filthy things
+Into their ears
+'Cause anyone who ever had a brain
+Wouldn't stand out in the rain
+Or keep it up for very long
+Just to prove somebody wrong
+And anyone who ever had a heart
+Or sang a lonesome song
+Would sell their little souls
+Just to make it with the blonde
+It's just unearned admiration
+Are you sick of all the stares
+You don't need to hide yourself away
+You only need to dye your hair
+But it won't do you any good
+'Cause pretty soon your roots will be showing
+And anytime you try to leave the room
+They'll ask you just where the hell
+Do you think you're going
+'Cause anyone who ever had a brain
+Wouldn't stand out in the rain
+Or keep it up for very long
+Just to prove somebody wrong
+And anyone who ever had a heart
+Or sang a lonesome song
+Would sell their little souls
+Just to make it with the blonde`
+},
+    {
+    title: "R-U_Mine",
+    file: "R-U-Mine_.mp3",
+    cover: "rumine.jpg",
+    lyrics: `I'm a puppet on a string
+Tracy Island, time-travelin' diamond cutter-shaped heartaches
+Come to find you four in some velvet mornin' years too late
+She's a silver linin', lone ranger ridin' through an open space
+In my mind, when she's not right there beside me
+I go crazy 'cause here isn't where I wanna be
+And satisfaction feels like a distant memory
+And I can't help myself
+All I wanna ever say is, "Are you mine?"
+Well, are you mine?
+Are you mine?
+Are you mine? Oh, ah
+I guess what I'm tryin' to say is I need the deep end
+Keep imaginin' meetin', wished away entire lifetimes
+Unfair we're not somewhere misbehavin' for days
+Great escape, lost track of time and space
+She's a silver linin', climbin' on my desire
+And I go crazy 'cause here isn't where I wanna be
+And satisfaction feels like a distant memory
+And I can't help myself
+All I wanna ever say is, "Are you mine?"
+Well, are you mine? (Are you mine tomorrow?)
+Are you mine? (Or just mine tonight?)
+Are you mine? (Are you mine? Mine?)
+And the thrill of the chase moves in mysterious ways
+So in case I'm mistaken, I
+Just wanna hear you say, "You got me baby"
+"Are you mine?"
+She's a silver linin', lone ranger ridin' through an open space
+In my mind, when she's not right there beside me
+I go crazy 'cause here isn't where I wanna be
+And satisfaction feels like a distant memory
+And I can't help myself
+All I wanna ever say is, "Are you mine?"
+Well, are you mine? (Are you mine tomorrow?)
+Are you mine? (Or just mine tonight?)
+Are you mine? (Are you mine tomorrow?)
+(Oh, ah, or just mine tonight?)`
+},
+    {
+    title: "Stay-with-me",
+    file: "Stay-With-Me.mp3",
+    cover: "staywithme.jpg",
+    lyrics: `Stay with me
+真夜中のドアをたたき
+帰らないでと泣いた (oh)
+あの季節が 今 目の前
+NateGoyard
+Stay with me, lil' bitch, yeah, you know that I'm your mans
+You be cappin' like a snitch, no thots won't stand
+Two hoes, ten toes, new guap, countin' bands
+New whip, new chips, new kicks, Jackie Chan
+And she bad, bad bitch throw it back
+I just hit another lick and she be counting all my racks
+And I be feelin' hella rich, no Brian, hunnids stacked
+'Bouta make another hit, goth bitch on my lap
+Stay with me, lil' bitch, yeah, you know that I'm your mans
+You be cappin' like a snitch, no thots won't stand
+Two hoes, ten toes, new guap, countin' bands
+New whip, new chips, new kicks, Jackie Chan
+And she bad, bad bitch throw it back
+I just hit another lick and she be counting all my racks
+And I be feelin' hella rich, no Brian, hunnids stacked
+'Bouta make another hit, goth bitch on my lap (ayy, ayy)
+Ayy, if she fucking with me then you know I gotta get her
+I be feelin' like Lil Uzi, got my mind up on the cheddar
+Footloose getting groovy with yo' ho, she like me better
+I ain't talkin' Ash Kaashh, but that bitch, she be my header
+Ayy, I'm posted up with twin Glocks and foreign bitches
+No fakes, all they want is guap, I burn bridges
+I be getting to the bag, you still cleaning dirty dishes
+Two mops send shots at your spot with no limit
+Stay with me, lil' bitch, yeah, you know that I'm your mans
+You be cappin' like a snitch, no thots won't stand
+Two hoes, ten toes, new guap, countin' bands
+New whip, new chips, new kicks, Jackie Chan
+And she bad, bad bitch throw it back
+I just hit another lick and she be counting all my racks
+And I be feelin' hella rich, no Brian, hunnids stacked
+'Bouta make another hit, goth bitch on my lap
+Stay with me, lil' bitch, yeah, you know that I'm your mans
+You be cappin' like a snitch, no thots won't stand
+Two hoes, ten toes, new guap, countin' bands
+New whip, new chips, new kicks, Jackie Chan
+And she bad, bad bitch throw it back
+I just hit another lick and she be counting all my racks
+And I be feelin' hella rich, no Brian, hunnids stacked
+'Bouta make another hit, goth bitch on my lap
+Stay with me
+真夜中のドアをたたき
+帰らないでと泣いた (oh)
+あの季節が 今 目の前`
+}
+];
+
+function seek(e){
+    if (!safeDuration) return;
+
+    const rect = progress.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const width = rect.width;
+
+    const percent = Math.max(0, Math.min(1, clickX / width));
+    audio.currentTime = percent * safeDuration;
+}
+
+function loadSong(){
+    safeDuration = 0;
+
+    title.textContent = songs[songIndex].title;
+    audio.src = songs[songIndex].file;
+    cover.src = songs[songIndex].cover;
+    bg.style.backgroundImage = `url(${songs[songIndex].cover})`;
+
+    // reset progress
+    progressFill.style.width = "0%";
+    progressThumb.style.left = "0%";
+
+    renderLyrics();
+}
+function playPause(){
+    if(audio.paused){
+        audio.play();
+        playBtn.textContent="⏸";
+        cover.classList.add("playing");
+        player.classList.add("breathing"); // ⭐ ADD
+        fadeInAudio();
+    } else {
+        playBtn.textContent="▶";
+        cover.classList.remove("playing");
+        player.classList.remove("breathing"); // ⭐ ADD
+        fadeOutAudio();
+    }
+}
+
+function nextSong(){
+    fadeOutAudio(() => {
+        songIndex = (songIndex + 1) % songs.length;
+        loadSong();
+        audio.play();
+        playBtn.textContent="⏸";
+        cover.classList.add("playing");
+        player.classList.add("breathing");
+        fadeInAudio();
+    });
+}
+
+function prevSong(){
+    fadeOutAudio(() => {
+        songIndex = (songIndex - 1 + songs.length) % songs.length;
+        loadSong();
+        audio.play();
+        playBtn.textContent="⏸";
+        cover.classList.add("playing");
+        player.classList.add("breathing");
+        fadeInAudio();
+    });
+}
+function formatTime(time) {
+    if (!isFinite(time) || time < 0) return "0:00";
+
+    const totalSeconds = Math.floor(time);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    return minutes + ":" + String(seconds).padStart(2, "0");
+}
+
+function renderLyrics(){
+    const lyricsBox = document.getElementById("lyricsContentSide");
+    const lyricsTitleSide = document.getElementById("lyricsTitleSide");
+    const lyrics = songs[songIndex].lyrics;
+
+    lyricsTitleSide.textContent = songs[songIndex].title;
+    lyricsBox.innerHTML = "";
+
+    if (Array.isArray(lyrics)) {
+        lyrics.forEach(line => {
+            const div = document.createElement("div");
+            div.classList.add("lyrics-line");
+            div.textContent = line.text || line;
+            lyricsBox.appendChild(div);
+        });
+    } else {
+        lyricsBox.textContent = lyrics;
+    }
+}
+
+volumeSlider.addEventListener("input", updateVolume);
+
+function updateVolume(){
+    const value = volumeSlider.value;
+    audio.volume = value;
+
+    const percent = value * 100;
+
+    volumeSlider.style.background =
+        `linear-gradient(90deg,
+            #893E84 0%,
+            #C084C4 ${percent}%,
+            #ddd ${percent}%,
+            #ddd 100%)`;
+}
+updateVolume();
+audio.addEventListener("timeupdate", () => {
+    if (!safeDuration) return;
+
+    const current = audio.currentTime;
+
+    if (!isFinite(current) || current < 0 || current > safeDuration) return;
+
+    const percent = (current / safeDuration) * 100;
+
+    progressFill.style.width = percent + "%";
+    progressThumb.style.left = percent + "%";
+});
+audio.addEventListener("loadedmetadata", () => {
+    safeDuration = 0;
+
+    if (isFinite(audio.duration) && audio.duration > 0) {
+        safeDuration = audio.duration;
+        
+    }
+});
+
+audio.addEventListener("ended", nextSong);
+
+loadSong();
+function fadeInAudio(){
+    clearInterval(fadeInterval);
+
+    audio.volume = 0;
+
+    fadeInterval = setInterval(() => {
+        if(audio.volume < volumeSlider.value){
+            audio.volume = Math.min(
+                audio.volume + FADE_SPEED,
+                volumeSlider.value
+            );
+        } else {
+            clearInterval(fadeInterval);
+        }
+    }, FADE_DELAY);
+}
+
+function fadeOutAudio(callback){
+    clearInterval(fadeInterval);
+
+    fadeInterval = setInterval(() => {
+        if(audio.volume > 0.01){
+            audio.volume = Math.max(audio.volume - FADE_SPEED, 0);
+        } else {
+            clearInterval(fadeInterval);
+            audio.pause();
+            if(callback) callback();
+        }
+    }, FADE_DELAY);
+}
+// 🌙 safe breathing loop
+setInterval(() => {
+    if (!audio.paused && player.classList.contains("breathing")) {
+        player.classList.toggle("breathing");
+    }
+}, 1600);
+</script>
+<script>
+const overlay = document.getElementById("wishesOverlay");
+const wishTextEl = document.getElementById("wishText");
+
+const wishMessage = `Happy Birthday ✨
+
+This little world was made just for you.
+Every song here carries a small piece of thought.
+
+I hope today feels soft.
+I hope you smile a little extra today.
+
+Because you deserve it. 💖`;
+
+let typingIndex = 0;
+
+
+
+function closeWishes(){
+    overlay.classList.remove("active");
+    wishTextEl.innerHTML = "";
+    typingIndex = 0;
+
+    clearInterval(window.wishFlowerInterval);
+    window.wishFlowerInterval = null;
+}
+
+function startTyping(){
+    if(typingIndex < wishMessage.length){
+        wishTextEl.innerHTML =
+            wishMessage.substring(0, typingIndex + 1) +
+            '<span class="typing-cursor">|</span>';
+
+        typingIndex++;
+        setTimeout(startTyping, 30);
+    } else {
+        wishTextEl.innerHTML = wishMessage; // remove cursor at end
+    }
+}
+
+function openWishes(){
+    overlay.classList.add("active");
+    startTyping();
+
+    // start floating flowers
+    if(!window.wishFlowerInterval){
+        window.wishFlowerInterval =
+            setInterval(spawnWishFlower, 700);
+    }
+}
+const flowerBox = document.getElementById("flowers");
+
+function spawnWishFlower(){
+    if(!overlay.classList.contains("active")) return;
+
+    const f = document.createElement("div");
+    f.className = "flower";
+
+    const icons = ["🌸","🌹","💮","🌷","💖","💗","💞"];
+    f.textContent = icons[Math.floor(Math.random()*icons.length)];
+
+    f.style.left = Math.random()*100 + "%";
+
+    const duration = 6 + Math.random()*4;
+    f.style.animationDuration = duration + "s";
+
+    flowerBox.appendChild(f);
+
+    setTimeout(()=> f.remove(), duration*1000);
+}
+</script>
+
+<script>
+const introPetalBox = document.getElementById("introPetals");
+
+function spawnIntroPetal(){
+    const intro = document.getElementById("intro");
+    if (!intro || getComputedStyle(intro).opacity === "0") return;
+
+    const petal = document.createElement("div");
+    petal.className = "intro-petal";
+
+    const flowers = ["🌸","🌷","💮"];
+    petal.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+
+    petal.style.left = Math.random()*100 + "%";
+
+    const duration = 8 + Math.random()*4;
+    petal.style.animationDuration = duration + "s";
+
+    introPetalBox.appendChild(petal);
+
+    setTimeout(()=> petal.remove(), duration*1000);
+}
+
+// normal continuous spawn
+setInterval(spawnIntroPetal, 900);
+
+// spawn few immediately for instant magic
+for(let i = 0; i < 6; i++){
+    setTimeout(spawnIntroPetal, i * 200);
+}
+</script>
+</body>
+
+</html>
