@@ -93,6 +93,8 @@ p{
     align-items:center;        /* ⭐ ADD */
     gap:12px;                  /* ⭐ ADD */
     flex-wrap:nowrap;          /* ⭐ ADD — prevents wrapping */
+    position: relative;
+    z-index: 50;
 }
 button{
     background:rgba(255,255,255,0.6);
@@ -740,6 +742,12 @@ const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 const playButton = document.getElementById("playBtn");
 
+["click", "touchend", "pointerup"].forEach(evt => {
+    prevBtn.addEventListener(evt, prevSong, { passive: true });
+    nextBtn.addEventListener(evt, nextSong, { passive: true });
+    playButton.addEventListener(evt, playPause, { passive: true });
+});
+
 prevBtn.addEventListener("click", prevSong);
 nextBtn.addEventListener("click", nextSong);
 playButton.addEventListener("click", playPause);
@@ -1113,6 +1121,22 @@ setInterval(() => {
         player.classList.toggle("breathing");
     }
 }, 1600);
+    // 🍎 iOS audio unlock (one-time)
+function unlockAudioOnce() {
+    if (audio.paused) {
+        audio.volume = 0;
+        audio.play().then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = volumeSlider.value;
+        }).catch(() => {});
+    }
+    document.removeEventListener("touchstart", unlockAudioOnce);
+    document.removeEventListener("pointerdown", unlockAudioOnce);
+}
+
+document.addEventListener("touchstart", unlockAudioOnce, { once: true });
+document.addEventListener("pointerdown", unlockAudioOnce, { once: true });
 </script>
 <script>
 const overlay = document.getElementById("wishesOverlay");
@@ -1221,4 +1245,5 @@ for(let i = 0; i < 6; i++){
 
 
 </html>
+
 
