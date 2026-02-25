@@ -52,6 +52,8 @@ body{
     position: relative;
     z-index: 10;
     will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
 }
 @keyframes playerReveal{
     0%{
@@ -93,27 +95,19 @@ p{
     align-items:center;        /* ⭐ ADD */
     gap:12px;                  /* ⭐ ADD */
     flex-wrap:nowrap;          /* ⭐ ADD — prevents wrapping */
-    position: relative;
-    z-index: 50;
 }
 button{
     background:rgba(255,255,255,0.6);
     border:none;
     font-size:18px;
-    margin:0;
+    margin:0;                  /* ⭐ CHANGE */
     cursor:pointer;
     padding:8px 12px;
     border-radius:12px;
     transition:all 0.2s ease;
-
     touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-
-    /* ⭐ NUCLEAR iOS FIX */
-    position: relative;
-    z-index: 20;
 }
+
 .progress{
     width:90%;
     height:8px;
@@ -684,10 +678,11 @@ Made with ♡ for Ruchika
     <p id="artist">For Ruchika</p>
 
     <div class="controls">
-  <button id="prevBtn">⏮</button>
-  <button id="playBtn">▶</button>
-  <button id="nextBtn">⏭</button>
-</div>
+        <button onclick="prevSong()">⏮</button>
+        <button onclick="playPause()" id="playBtn">▶</button>
+        <button onclick="nextSong()">⏭</button>
+        
+    </div>
   <!-- 💌 Letter Intro -->
 <div class="letter-intro" id="letterIntro">
   <div class="envelope">
@@ -738,19 +733,6 @@ const progressThumb = document.getElementById("progressThumb");
 const player = document.querySelector(".player");
 let songIndex = 0;
 let safeDuration = 0;
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const playButton = document.getElementById("playBtn");
-
-["click", "touchend", "pointerup"].forEach(evt => {
-    prevBtn.addEventListener(evt, prevSong, { passive: true });
-    nextBtn.addEventListener(evt, nextSong, { passive: true });
-    playButton.addEventListener(evt, playPause, { passive: true });
-});
-
-prevBtn.addEventListener("click", prevSong);
-nextBtn.addEventListener("click", nextSong);
-playButton.addEventListener("click", playPause);
 // 🎧 audio fade settings
 let fadeInterval = null;
 const FADE_SPEED = 0.05;   // smaller = smoother
@@ -1121,22 +1103,6 @@ setInterval(() => {
         player.classList.toggle("breathing");
     }
 }, 1600);
-    // 🍎 iOS audio unlock (one-time)
-function unlockAudioOnce() {
-    if (audio.paused) {
-        audio.volume = 0;
-        audio.play().then(() => {
-            audio.pause();
-            audio.currentTime = 0;
-            audio.volume = volumeSlider.value;
-        }).catch(() => {});
-    }
-    document.removeEventListener("touchstart", unlockAudioOnce);
-    document.removeEventListener("pointerdown", unlockAudioOnce);
-}
-
-document.addEventListener("touchstart", unlockAudioOnce, { once: true });
-document.addEventListener("pointerdown", unlockAudioOnce, { once: true });
 </script>
 <script>
 const overlay = document.getElementById("wishesOverlay");
@@ -1243,7 +1209,4 @@ for(let i = 0; i < 6; i++){
 </script>
 </body>
 
-
 </html>
-
-
