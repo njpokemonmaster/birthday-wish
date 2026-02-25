@@ -52,8 +52,6 @@ body{
     position: relative;
     z-index: 10;
     will-change: transform, opacity;
-    backface-visibility: hidden;
-    transform: translateZ(0);
 }
 @keyframes playerReveal{
     0%{
@@ -100,15 +98,20 @@ button{
     background:rgba(255,255,255,0.6);
     border:none;
     font-size:18px;
-    margin:0;                  /* ⭐ CHANGE */
+    margin:0;
     cursor:pointer;
     padding:8px 12px;
     border-radius:12px;
     transition:all 0.2s ease;
-   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
 
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+
+    /* ⭐ NUCLEAR iOS FIX */
+    position: relative;
+    z-index: 20;
+}
 .progress{
     width:90%;
     height:8px;
@@ -1218,3 +1221,4 @@ for(let i = 0; i < 6; i++){
 
 
 </html>
+
